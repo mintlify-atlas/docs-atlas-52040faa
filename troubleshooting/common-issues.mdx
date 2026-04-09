@@ -1,0 +1,85 @@
+---
+title: "Common issues"
+description: "Solutions to the most frequently encountered Eaglercraft problems"
+---
+
+<AccordionGroup>
+
+<Accordion title="Game doesn't load — blank or white page">
+The game client is large (the HTML file embeds all assets). Allow 10–30 seconds on first load before assuming something is wrong.
+
+- Try a hard refresh: **Ctrl+Shift+R** (Windows/Linux) or **Cmd+Shift+R** (Mac)
+- Open your browser's developer console (**F12 → Console**) for specific error messages
+- If the page is hosted, check that the HTML file is being served correctly (not opened as a local `file://` URL in some restricted environments)
+</Accordion>
+
+<Accordion title='WebGL 2.0 is not supported on this device'>
+EaglercraftX 1.8 requires WebGL 2.0. If you see this message:
+
+1. Update your browser to the latest version
+2. Update your GPU drivers
+3. Make sure **hardware acceleration** is enabled in your browser settings (Chrome: **Settings → System → Use hardware acceleration when available**)
+4. Try Chrome or Edge — they have the best WebGL 2.0 support
+5. If your GPU is very old, it may not support WebGL 2.0 at all — try Eaglercraft 1.5.2 instead, which has lower requirements
+
+<Note>Safari on older macOS versions may not support WebGL 2.0. Use Chrome or Firefox instead.</Note>
+</Accordion>
+
+<Accordion title='"eaglercraftx is already running!"'>
+This error means another browser tab already has EaglercraftX open. Only one instance can run per browser origin at a time.
+
+- Close the other tab running Eaglercraft, then refresh
+- If no other tab is open, do a hard refresh (**Ctrl+Shift+R**) to clear the stale lock
+</Accordion>
+
+<Accordion title="Game Crashed! I have fallen and I can't get up!">
+A crash report will appear on screen. It includes useful diagnostic info:
+
+- `eaglercraft.version` — client version
+- `eaglercraft.minecraft` — Minecraft protocol version
+- `eaglercraft.brand` — client brand
+- `eaglercraft.username` — your in-game name
+- `userAgent` — your browser
+- `currentTime` — when the crash occurred
+
+Copy the full crash report and share it with the server community or check the browser console (**F12 → Console**) for additional stack trace information.
+</Accordion>
+
+<Accordion title="No Connection / relay problems">
+If the multiplayer screen shows **No Connection** or **Polling...**:
+
+1. Check your internet connection
+2. The default relay server may be temporarily down — open **Network Settings** in the multiplayer menu and switch to a different relay
+3. Default relays: `wss://relay.deev.is/`, `wss://relay.lax1dude.net/`, `wss://relay.shhnowisnottheti.me/`
+4. Browser extensions (VPNs, ad blockers, privacy shields) can block WebRTC — try disabling them for the game page
+
+<Warning>If you see **"Outdated Client!"** or **"Outdated Relay!"**, your client and relay are not compatible. Get an updated client from your server's community.</Warning>
+</Accordion>
+
+<Accordion title="World saves lost">
+Worlds are stored in your browser's **IndexedDB**. They can be lost if:
+
+- You clear browser history, cookies, or site data
+- You play in **private / incognito mode** (data is deleted when the tab closes)
+- You switch browsers or browser profiles
+- The browser storage quota is exceeded
+
+To protect your worlds, avoid clearing browser data for the site where you play, and do not use incognito mode for singleplayer.
+</Accordion>
+
+<Accordion title="Mouse not captured — cursor still visible">
+Click directly on the game canvas to capture the mouse. Some browsers require an explicit click before allowing pointer lock.
+
+If you see **"Mouse cursor lock is not available on this device!"**, your browser or device does not support the Pointer Lock API. This is common on mobile devices. Desktop browsers (Chrome, Firefox, Edge) all support pointer lock.
+</Accordion>
+
+<Accordion title="Cannot connect to a server">
+If you can reach the relay but can't connect to a specific server:
+
+- The server must be running an Eaglercraft-compatible plugin — vanilla Minecraft servers do not work
+- The server must have `network-compression-threshold=-1` in `server.properties`
+- The server must be reachable via the relay you are connected to
+- See [Server compatibility](/multiplayer/server-compatibility) for full server requirements
+</Accordion>
+
+</AccordionGroup>

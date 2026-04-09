@@ -1,0 +1,117 @@
+---
+title: "Configuration"
+description: "Customize the Eaglercraft launch configuration for your hosted instance"
+---
+
+Both game files (`2.html` for EaglercraftX 1.8 and `1.html` for Eaglercraft 1.5.2) read a JavaScript configuration object before the game starts. You can edit this object to customize your hosted instance.
+
+## EaglercraftX 1.8 — `window.eaglercraftXOpts`
+
+The configuration block is near the top of `2.html`:
+
+```javascript 2.html
+const relayId = Math.floor(Math.random() * 3);
+
+window.eaglercraftXOpts = {
+    container: "game_frame",
+    worldsDB: "worlds",
+    relays: [
+        { addr: "wss://relay.deev.is/", comment: "lax1dude relay #1", primary: relayId == 0 },
+        { addr: "wss://relay.lax1dude.net/", comment: "lax1dude relay #2", primary: relayId == 1 },
+        { addr: "wss://relay.shhnowisnottheti.me/", comment: "ayunami relay #1", primary: relayId == 2 }
+    ]
+};
+```
+
+### Configuration options
+
+<ParamField path="container" type="string" required>
+  The `id` of the DOM element that will contain the game canvas. Defaults to `"game_frame"`. The element must exist in the page before the game script runs.
+</ParamField>
+
+<ParamField path="worldsDB" type="string">
+  The IndexedDB database name used to store singleplayer worlds. Defaults to `"worlds"`. Change this if you want worlds isolated to your specific host.
+</ParamField>
+
+<ParamField path="relays" type="array">
+  List of WebSocket relay servers. Each entry has:
+  - `addr` (string) — WebSocket URL of the relay, e.g. `"wss://relay.deev.is/"`
+  - `comment` (string) — Display name shown in the Network Settings menu
+  - `primary` (boolean) — Whether this relay is selected by default
+
+  The `relayId` random variable load-balances across relays by making each one primary roughly one-third of the time.
+</ParamField>
+
+<ParamField path="assetsURI" type="string | array">
+  URI(s) pointing to the EPK assets bundle. By default this is embedded as a base64 `data:` URI inside the HTML file. You can extract the assets to a separate file and reference it here to reduce HTML file size.
+</ParamField>
+
+<ParamField path="joinServer" type="string">
+  If set, the game will automatically attempt to connect to this server address on startup. Useful for a hosted page dedicated to a single server.
+
+  ```javascript
+  joinServer: "play.example.com:25565"
+  ```
+</ParamField>
+
+<ParamField path="servers" type="array">
+  A predefined list of servers shown in the Multiplayer server list. Each entry:
+  - `ip` (string) — Server address
+  - `name` (string) — Display name
+  - `hideAddress` (boolean) — Hide the IP from players
+  - `acceptTextures` (boolean) — Auto-accept server resource packs
+
+  ```javascript
+  servers: [
+      { ip: "play.example.com", name: "My Server", hideAddress: false, acceptTextures: true }
+  ]
+  ```
+</ParamField>
+
+<ParamField path="demoMode" type="boolean">
+  Enables demo mode, limiting gameplay like the official Minecraft demo. Defaults to `false`.
+</ParamField>
+
+<ParamField path="checkShaderGLErrors" type="boolean">
+  Enables verbose GL error checking for the deferred shader pipeline. Useful for debugging shader issues on specific GPUs. Defaults to `false`.
+</ParamField>
+
+---
+
+## Eaglercraft 1.5.2 — `window.eaglercraftOpts`
+
+The configuration is in `1.html`:
+
+```javascript 1.html
+window.eaglercraftOpts = {
+    container: "game_frame",
+    assetsURI: getAssetsURI(),
+    worldsFolder: "OFFLINE",
+    relays: [
+        { addr: "wss://relay.deev.is/", name: "lax1dude relay #1", primary: relayId == 0 },
+        { addr: "wss://relay.lax1dude.net/", name: "lax1dude relay #2", primary: relayId == 1 },
+        { addr: "wss://relay.shhnowisnottheti.me/", name: "ayunami relay #1", primary: relayId == 2 }
+    ]
+};
+```
+
+<Note>
+The 1.5.2 config uses `worldsFolder` instead of `worldsDB`, and relay entries use `name` instead of `comment`. The `getAssetsURI()` function returns the embedded base64 asset bundle.
+</Note>
+
+## Example: single-server hosted page
+
+To host a page that automatically joins a specific server:
+
+```javascript
+window.eaglercraftXOpts = {
+    container: "game_frame",
+    worldsDB: "worlds",
+    joinServer: "play.myserver.com:25565",
+    relays: [
+        { addr: "wss://my-relay.myserver.com/", comment: "My Relay", primary: true }
+    ]
+};
+```
+
+<Tip>If you run your own relay, add it as the first and only entry with `primary: true` to ensure players connect through it.</Tip>

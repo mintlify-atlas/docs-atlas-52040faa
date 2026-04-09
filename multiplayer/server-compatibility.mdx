@@ -1,0 +1,103 @@
+---
+title: "Server compatibility"
+description: "Requirements and setup for Minecraft servers to support Eaglercraft clients"
+---
+
+This page is for **server operators**. It covers what you need to run a Minecraft server that accepts Eaglercraft clients.
+
+<Warning>
+Vanilla Minecraft servers cannot accept Eaglercraft connections. You must install the Eaglercraft server-side plugin.
+</Warning>
+
+## Protocol versions
+
+Eaglercraft clients send standard Minecraft protocol packets, but the version must match:
+
+| Eaglercraft version | Minecraft protocol |
+|---------------------|--------------------|
+| EaglercraftX 1.8.8  | 1.8.8              |
+| Eaglercraft 1.5.2   | 1.5.2              |
+
+Your server software must target the matching protocol version.
+
+## Required: Eaglercraft server plugin
+
+Eaglercraft clients connect over WebRTC via a relay, not over a plain TCP socket. Your server needs a plugin that:
+
+- Accepts WebRTC-based connections from the relay.
+- Speaks the Eaglercraft relay handshake protocol.
+
+The plugin is not bundled in this repository. Check community Discord servers and the Eaglercraft GitLab project for compatible server software and plugin builds.
+
+<Tip>
+Search for Eaglercraft-compatible server software in the community Discords linked from active Eaglercraft servers. The upstream GitLab project at `https://gitlab.com/lax1dude/eaglercraftx-1.8/` is the authoritative source for 1.8.8.
+</Tip>
+
+## Critical: disable network compression
+
+Eaglercraft does not support Minecraft's built-in packet compression. You must disable it in `server.properties`:
+
+```properties server.properties
+network-compression-threshold=-1
+```
+
+<Warning>
+If `network-compression-threshold` is set to any value other than `-1`, Eaglercraft clients will fail to connect. This is the most common configuration mistake. The exact message from the client source is:
+
+> Compression is not supported by Eaglercraft, set 'network-compression-threshold=-1' in server.properties to allow Eaglercraft connections to this server
+</Warning>
+
+## Relay accessibility
+
+Your server plugin must register with or be reachable through a relay server. Clients connect to a relay first; the relay then routes the WebRTC session to your server plugin.
+
+<Steps>
+  <Step title="Deploy the server plugin">
+    Install the Eaglercraft plugin on your Minecraft server.
+  </Step>
+  <Step title="Configure the relay endpoint">
+    Point the plugin at a relay server (either a public relay or one you self-host). Players connecting through that relay will be able to reach your server.
+  </Step>
+  <Step title="Disable compression">
+    Set `network-compression-threshold=-1` in `server.properties` and restart the server.
+  </Step>
+  <Step title="Test a connection">
+    Open Eaglercraft in a browser, ensure your relay is active, and connect to your server address.
+  </Step>
+</Steps>
+
+## LAN servers
+
+<Warning>
+LAN world sharing is **not supported** in Eaglercraft. The "Open to LAN" option does not function. Run a dedicated server for multiplayer.
+</Warning>
+
+## Summary checklist
+
+<AccordionGroup>
+  <Accordion title="Server software">
+    - Server runs Minecraft 1.8.8 (or 1.5.2 for that client version)
+    - Eaglercraft server-side plugin is installed and running
+    - Vanilla or unmodified Paper/Spigot without the plugin will **not** work
+  </Accordion>
+  <Accordion title="server.properties">
+    - `network-compression-threshold=-1` is set
+    - Server has restarted after the change
+  </Accordion>
+  <Accordion title="Relay connectivity">
+    - Plugin is configured with a relay server address
+    - Players know which relay to use to reach your server
+    - Firewall allows outbound connections to the relay's WebSocket port
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Relay servers" icon="signal" href="/multiplayer/relay-servers">
+    How relays work and how to configure them on the client side.
+  </Card>
+  <Card title="Running a relay" icon="terminal" href="/relay/running-a-relay">
+    Self-host a relay server for your community.
+  </Card>
+</CardGroup>

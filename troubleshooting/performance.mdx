@@ -1,0 +1,46 @@
+---
+title: "Performance"
+description: "Tips for improving Eaglercraft frame rate and reducing lag"
+---
+
+Eaglercraft runs inside your browser and competes for CPU, GPU, and memory with other tabs and processes. These tips help you get the best performance.
+
+## In-game settings
+
+The fastest wins come from the in-game **Options** menu:
+
+| Setting | Recommendation | Impact |
+|---------|----------------|--------|
+| Render Distance | 4–8 chunks | Very high |
+| Graphics | Fast | High |
+| Smooth Lighting | Off | Medium |
+| Clouds | Off | Medium |
+| Framerate Limit | 30 or 60 | Medium (prevents runaway GPU usage) |
+| GUI Scale | Auto or Small | Low |
+
+<Tip>Render Distance has the single largest impact on performance. Dropping from 16 to 8 chunks can double your frame rate.</Tip>
+
+## EaglercraftX 1.8 — shaders
+
+EaglercraftX 1.8 includes a deferred rendering pipeline with shader support. Shaders look great but are demanding. If you experience low frame rates:
+
+- Disable or reduce shader quality from the **Video Settings → Shaders** menu
+- Disabling the deferred renderer brings performance much closer to Eaglercraft 1.5.2
+
+## Browser settings
+
+- **Enable hardware acceleration** — WebGL requires GPU acceleration. In Chrome: **Settings → System → Use hardware acceleration when available**. Restart the browser after enabling.
+- **Close other tabs** — each tab consumes RAM and may compete for GPU resources
+- **Use Chrome or Edge** — Chromium-based browsers typically deliver the best WebGL performance
+
+## System resources
+
+- **RAM** — the game tab can use 500 MB–1 GB of browser memory. If your system is low on RAM, close other applications.
+- **GPU drivers** — keep GPU drivers up to date. Outdated drivers can cause crashes, rendering glitches, or reduced WebGL performance.
+- **CPU** — Eaglercraft is single-threaded for the main game loop. A faster single-core CPU improves performance more than additional cores.
+
+## EaglercraftX 1.8 vs 1.5.2
+
+EaglercraftX 1.8 is significantly more demanding than Eaglercraft 1.5.2 due to WebGL 2.0 rendering, higher-resolution assets, and the optional deferred shading pipeline. If your device struggles with 1.8, consider using [Eaglercraft 1.5.2](/versions/eaglercraft-1-5) for a lighter experience.
+
+<Note>If the game runs slowly on first load, give it a moment to complete initialization. Performance typically improves once all assets are fully loaded into GPU memory.</Note>

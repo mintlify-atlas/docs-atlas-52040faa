@@ -1,0 +1,78 @@
+---
+title: "Settings"
+description: "Configure graphics, audio, and gameplay options in Eaglercraft"
+---
+
+Access settings from the main menu or in-game via **Esc → Options**. Settings are stored in the browser's `localStorage` and persist between sessions on the same browser and origin.
+
+<Note>
+Settings are tied to the browser origin (domain + port). If you access Eaglercraft from a different URL or browser, settings will not carry over.
+</Note>
+
+## Settings categories
+
+<AccordionGroup>
+  <Accordion title="Graphics">
+    | Setting | Option key | Description |
+    |---------|------------|-------------|
+    | Render distance | `options.renderDistance` | Number of chunks rendered around the player |
+    | Graphics quality | `options.graphics` | **Fast** (lower detail) or **Fancy** (foliage, transparency) |
+    | Smooth lighting | `options.ao` | Ambient occlusion on block surfaces |
+    | Clouds | `options.renderClouds` | Enable or disable cloud rendering |
+    | GUI scale | `options.guiScale` | Size of the HUD and menus (Auto, Small, Normal, Large) |
+    | FOV | `options.fov` | Field of view in degrees |
+    | Brightness | `options.gamma` | Screen brightness / gamma correction |
+    | Framerate limit | `options.framerateLimit` | Cap the render framerate |
+
+    <Tip>
+    Reducing render distance and switching to **Fast** graphics gives the largest performance improvement on low-end devices.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Audio">
+    | Setting | Option key | Description |
+    |---------|------------|-------------|
+    | Music volume | `options.music` | Background music level |
+    | Sound effects volume | `options.sound` | Block, mob, and ambient sounds |
+  </Accordion>
+
+  <Accordion title="Controls">
+    | Setting | Option key | Description |
+    |---------|------------|-------------|
+    | Mouse sensitivity | `options.sensitivity` | How fast the camera turns with mouse movement |
+    | Invert mouse | `options.invertMouse` | Invert the vertical axis |
+    | View bobbing | `options.viewBobbing` | Camera sway while walking |
+    | Key bindings | (Controls screen) | Rebind any keyboard action — see [Controls](/playing/controls) |
+  </Accordion>
+
+  <Accordion title="Chat">
+    | Setting | Option key | Description |
+    |---------|------------|-------------|
+    | Chat visibility | `options.chat.visibility` | Show all messages, commands only, or hide chat |
+    | Chat colors | `options.chat.color` | Enable or disable color codes in chat |
+    | Chat width | `options.chat.width` | Horizontal size of the chat window |
+    | Chat height (focused) | `options.chat.height.focused` | Number of visible lines when chat is open |
+    | Chat height (unfocused) | `options.chat.height.unfocused` | Number of visible lines during normal play |
+    | Chat opacity | `options.chat.opacity` | Transparency of the chat background |
+  </Accordion>
+
+  <Accordion title="Gameplay">
+    | Setting | Option key | Description |
+    |---------|------------|-------------|
+    | Difficulty | `options.difficulty` | Peaceful, Easy, Normal, or Hard |
+  </Accordion>
+
+  <Accordion title="Shaders (EaglercraftX 1.8.8 only)">
+    EaglercraftX 1.8.8 includes an optional deferred rendering pipeline with shader support. Shader options are accessible from **Options → Video Settings → Shaders**.
+
+    | Option | Description |
+    |--------|-------------|
+    | Shaders on/off | Enable or disable the deferred rendering pipeline |
+    | Shader pack | Select from available built-in shader presets |
+    | `checkShaderGLErrors` | Debug option — logs WebGL shader errors to the browser console. Disable for normal play as it reduces performance. |
+
+    <Note>
+    Shader support requires WebGL 2.0 and a GPU with 16-bit or 32-bit HDR render target support. Devices that do not meet these requirements will fall back to standard rendering automatically.
+    </Note>
+  </Accordion>
+</AccordionGroup>

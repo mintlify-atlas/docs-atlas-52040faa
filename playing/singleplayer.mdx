@@ -1,0 +1,72 @@
+---
+title: "Singleplayer"
+description: "Create and manage singleplayer worlds in Eaglercraft"
+---
+
+Eaglercraft runs entirely in the browser, so singleplayer worlds are stored locally using browser APIs rather than files on disk.
+
+## How worlds are stored
+
+Eaglercraft persists worlds using your browser's built-in storage:
+
+- **EaglercraftX 1.8.8** (`2.html`) uses the [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) API. The database is named `worlds`, set via `worldsDB: "worlds"` in `window.eaglercraftXOpts`.
+- **Eaglercraft 1.5.2** (`1.html`) uses a virtual folder named `OFFLINE`, set via `worldsFolder: "OFFLINE"` in `window.eaglercraftOpts`.
+
+In both cases, world data lives inside the browser's storage for the origin (domain + port) where Eaglercraft is hosted. Worlds are not shared between different browsers, devices, or origins.
+
+<Warning>
+Clearing your browser's site data, cache, or cookies will permanently delete all singleplayer worlds. Export or back up important worlds before clearing browser storage.
+</Warning>
+
+## Creating a world
+
+<Steps>
+  <Step title="Open singleplayer">
+    From the main menu, click **Singleplayer**.
+  </Step>
+  <Step title="Create a new world">
+    Click **Create New World** on the world select screen.
+  </Step>
+  <Step title="Configure the world">
+    Enter a world name and choose a game mode:
+
+    | Mode | Description |
+    |------|-------------|
+    | Survival | Gather resources, manage hunger, and fight mobs |
+    | Creative | Unlimited resources, fly freely, no damage |
+    | Adventure | Explore maps without placing or breaking most blocks |
+  </Step>
+  <Step title="Start playing">
+    Click **Create New World** to generate and load the world.
+  </Step>
+</Steps>
+
+## Loading an existing world
+
+From the main menu, click **Singleplayer**. All saved worlds for the current origin appear in the list. Click a world, then click **Play Selected World** to load it.
+
+## Managing worlds
+
+On the world select screen you can:
+
+- **Rename** — Select a world and click **Rename** to change its display name.
+- **Delete** — Select a world and click **Delete** to permanently remove it from browser storage. This cannot be undone.
+
+## Demo mode
+
+When the `demoMode` option is enabled in `window.eaglercraftXOpts`, gameplay is limited in the same way as the official Minecraft demo. You cannot save worlds indefinitely and access to features is restricted.
+
+## LAN worlds
+
+<Note>
+LAN world sharing is **not supported** in Eaglercraft. You cannot open a singleplayer world to your local network. Use a dedicated server for multiplayer instead — see [Multiplayer](/playing/multiplayer).
+</Note>
+
+## Version differences
+
+| Feature | Eaglercraft 1.5.2 | EaglercraftX 1.8.8 |
+|---------|-------------------|---------------------|
+| Storage mechanism | Virtual folder (`worldsFolder`) | IndexedDB (`worldsDB`) |
+| Config key | `worldsFolder: "OFFLINE"` | `worldsDB: "worlds"` |
+| Config variable | `window.eaglercraftOpts` | `window.eaglercraftXOpts` |
+| Game modes | Survival, Creative | Survival, Creative, Adventure |

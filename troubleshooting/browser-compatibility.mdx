@@ -1,0 +1,65 @@
+---
+title: "Browser compatibility"
+description: "Supported browsers and known compatibility issues for Eaglercraft"
+---
+
+## Supported browsers
+
+| Browser | WebGL 2.0 | WebRTC | IndexedDB | Recommended |
+|---------|-----------|--------|-----------|-------------|
+| Chrome 80+ | Yes | Yes | Yes | Yes |
+| Edge 80+ | Yes | Yes | Yes | Yes |
+| Firefox 78+ | Yes | Yes | Yes | Yes |
+| Safari 15+ | Partial | Yes | Yes | Limited |
+| Safari < 15 | No | Yes | Yes | No |
+| iOS Safari | Partial | Limited | Yes | No |
+| Mobile Chrome | Yes | Yes | Yes | Limited |
+
+<Note>Chrome and Edge (Chromium-based) provide the most consistent WebGL 2.0 performance and are the recommended browsers for EaglercraftX 1.8.</Note>
+
+## Safari and iOS
+
+Safari added WebGL 2.0 support in version 15 (released with macOS Monterey). Older versions cannot run EaglercraftX 1.8 at all.
+
+Even on Safari 15+, WebGL 2.0 performance may be lower than Chrome or Firefox. If you experience crashes or rendering issues on Safari, switch to Chrome or Firefox.
+
+<Warning>iOS Safari has additional restrictions on WebRTC and pointer lock. Multiplayer may not work reliably, and mouse capture is unavailable. Mobile play is not officially supported.</Warning>
+
+## Hardware acceleration
+
+WebGL requires GPU hardware acceleration to be enabled in your browser. If it is disabled, the game will either fail to start or run extremely slowly.
+
+<Steps>
+  <Step title="Check hardware acceleration in Chrome">
+    Go to **Settings → System** and ensure **Use hardware acceleration when available** is toggled on. Restart Chrome after changing this setting.
+  </Step>
+  <Step title="Check hardware acceleration in Firefox">
+    Go to **Settings → General → Performance** and ensure **Use recommended performance settings** is checked, or manually enable **Use hardware acceleration when available**.
+  </Step>
+  <Step title="Verify WebGL is working">
+    Visit `chrome://gpu` in Chrome or `about:support` in Firefox to confirm WebGL 2.0 is listed as enabled.
+  </Step>
+</Steps>
+
+## Browser extensions
+
+Some extensions can interfere with Eaglercraft:
+
+- **VPN extensions** and **privacy shields** may block WebRTC, preventing multiplayer from working
+- **Ad blockers** occasionally block WebSocket connections to relay servers
+- **Content Security Policy** enforcement tools may prevent the embedded game script from running
+
+If multiplayer is not working, try disabling extensions for the page and reloading.
+
+## Private / incognito mode
+
+IndexedDB works in private mode, but all data — including world saves — is deleted when you close the tab or window. Do not use incognito mode if you want to keep singleplayer worlds.
+
+## Mobile devices
+
+Eaglercraft does not officially support mobile devices. Known issues include:
+
+- No touch controls — the game expects keyboard and mouse input
+- Pointer lock (mouse capture) is unavailable on most mobile browsers
+- Performance is generally insufficient for a smooth experience
+- WebRTC may be restricted by mobile browser policies

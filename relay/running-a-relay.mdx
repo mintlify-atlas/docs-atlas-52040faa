@@ -1,0 +1,63 @@
+---
+title: "Running a relay"
+description: "Set up your own Eaglercraft relay server"
+---
+
+Running your own relay server gives you control over the connection infrastructure for your Eaglercraft community. The relay software is a separate open-source project maintained by the Eaglercraft community.
+
+<Note>
+The relay server software is not included in this repository. Refer to the upstream projects and community resources for the current relay server implementation. The canonical EaglercraftX 1.8 source (including relay software) is at [gitlab.com/lax1dude/eaglercraftx-1.8](https://gitlab.com/lax1dude/eaglercraftx-1.8).
+</Note>
+
+## Requirements
+
+- A server with a public IP address or domain name
+- A WebSocket-capable reverse proxy (Nginx, Caddy, or similar)
+- HTTPS/WSS — browsers require secure WebSocket (`wss://`) for WebRTC signaling in most contexts
+- Open port for WebSocket connections (typically 443 via reverse proxy)
+
+## General setup steps
+
+<Steps>
+  <Step title="Obtain the relay server software">
+    Download the relay server from the upstream Eaglercraft project or community repository. Check the server community Discord for the current recommended version.
+  </Step>
+  <Step title="Configure TLS/HTTPS">
+    WebRTC requires secure contexts. Use a reverse proxy like Nginx or Caddy with a TLS certificate (Let's Encrypt works well) to terminate HTTPS/WSS.
+  </Step>
+  <Step title="Start the relay process">
+    Follow the relay software's README for startup instructions. The relay typically listens on a local port, and the reverse proxy forwards `wss://` traffic to it.
+  </Step>
+  <Step title="Test the relay">
+    Add your relay address to the Eaglercraft client via **Multiplayer → Network Settings → Add Relay** and verify the status shows as connected.
+  </Step>
+  <Step title="Add the relay to your hosted client">
+    Update the `relays` array in your `eaglercraftXOpts` config to include your relay. See [Relay configuration](/relay/relay-configuration).
+  </Step>
+</Steps>
+
+## Nginx reverse proxy example
+
+```nginx nginx.conf
+server {
+    listen 443 ssl;
+    server_name relay.example.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:8081;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_read_timeout 86400;
+    }
+}
+```
+
+This forwards WebSocket connections from `wss://relay.example.com/` to the relay process on port `8081`.
+
+<Tip>Set `proxy_read_timeout` to a high value (86400 = 24 hours) to prevent Nginx from closing long-lived WebSocket connections.</Tip>
+
+## Capacity planning
+
+A relay server handles WebRTC signaling only — it is not involved in game data after the handshake. Resource usage is low: a single small VPS can handle hundreds of concurrent relay handshakes. The main constraint is network bandwidth during the ICE candidate exchange phase.

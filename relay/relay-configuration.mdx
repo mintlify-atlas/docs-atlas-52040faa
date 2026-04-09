@@ -1,0 +1,78 @@
+---
+title: "Relay configuration"
+description: "Configure relay servers in the Eaglercraft client and hosted pages"
+---
+
+You can configure which relay servers Eaglercraft uses both in the client UI and in the hosted page's JavaScript configuration.
+
+## In-game: Network Settings
+
+From the **Multiplayer** screen, open **Network Settings** to manage relays interactively:
+
+- **Add Relay** — enter a relay WebSocket URL (e.g. `wss://relay.example.com/`) and a display name
+- **Set Primary** — mark a relay as the default connection
+- **Remove** — delete a relay from the list
+
+Changes made in Network Settings are saved to browser `localStorage` and persist across sessions on the same browser and origin.
+
+## In the launch configuration
+
+For a hosted Eaglercraft page, you can pre-configure relays in the `eaglercraftXOpts.relays` array. This sets the default relay list for all players who load your page.
+
+```javascript 2.html
+const relayId = Math.floor(Math.random() * 3);
+
+window.eaglercraftXOpts = {
+    container: "game_frame",
+    worldsDB: "worlds",
+    relays: [
+        { addr: "wss://relay.deev.is/",              comment: "lax1dude relay #1", primary: relayId == 0 },
+        { addr: "wss://relay.lax1dude.net/",          comment: "lax1dude relay #2", primary: relayId == 1 },
+        { addr: "wss://relay.shhnowisnottheti.me/",   comment: "ayunami relay #1",  primary: relayId == 2 }
+    ]
+};
+```
+
+### Relay object fields
+
+<ParamField path="addr" type="string" required>
+  The WebSocket URL of the relay server. Must use `wss://` (secure WebSocket) in production environments.
+</ParamField>
+
+<ParamField path="comment" type="string">
+  Display name shown in the **Network Settings** menu. (In Eaglercraft 1.5.2, this field is called `name` instead of `comment`.)
+</ParamField>
+
+<ParamField path="primary" type="boolean">
+  Whether this relay is selected as the default. Exactly one relay should have `primary: true` at startup. The example above uses a random `relayId` variable to distribute load across three relays.
+</ParamField>
+
+## Single relay example
+
+If you run your own relay and want all players to use it:
+
+```javascript
+window.eaglercraftXOpts = {
+    container: "game_frame",
+    worldsDB: "worlds",
+    relays: [
+        { addr: "wss://relay.myserver.com/", comment: "My Server Relay", primary: true }
+    ]
+};
+```
+
+## Eaglercraft 1.5.2 differences
+
+In `1.html`, the relay object uses `name` instead of `comment`:
+
+```javascript 1.html
+relays: [
+    { addr: "wss://relay.deev.is/", name: "lax1dude relay #1", primary: relayId == 0 },
+    { addr: "wss://relay.lax1dude.net/", name: "lax1dude relay #2", primary: relayId == 1 },
+    { addr: "wss://relay.shhnowisnottheti.me/", name: "ayunami relay #1", primary: relayId == 2 }
+]
+```
+
+<Note>
+Players can add or change relays at runtime through the in-game Network Settings menu, regardless of what is configured in the launch options.
+</Note>

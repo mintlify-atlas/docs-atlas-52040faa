@@ -1,0 +1,67 @@
+---
+title: "System requirements"
+description: "Browser and hardware requirements for running Eaglercraft"
+---
+
+Eaglercraft runs entirely in the browser and has no installer. Whether it runs smoothly depends on your browser version, available hardware, and which version of the game you choose.
+
+## Required browser APIs
+
+| API | Required for |
+|---|---|
+| WebGL 2.0 | EaglercraftX 1.8.8 rendering (mandatory) |
+| WebGL 1.0 | Eaglercraft 1.5.2 rendering (mandatory) |
+| IndexedDB | World saves in singleplayer |
+| WebRTC | Multiplayer connections via relay servers |
+| WebAssembly | Optional — not required, but can improve JS parse performance in some runtimes |
+
+## Requirements by version
+
+<CardGroup cols={2}>
+  <Card title="EaglercraftX 1.8.8" icon="cube">
+    - WebGL **2.0** (mandatory — the game will not start without it)
+    - WebRTC for multiplayer
+    - IndexedDB for world saves
+    - Dedicated GPU strongly recommended for shaders
+    - At least 1 GB of free RAM available to the browser tab
+    - Chrome/Chromium 80+, Firefox 78+, or Edge 80+
+  </Card>
+  <Card title="Eaglercraft 1.5.2" icon="cube">
+    - WebGL (lower requirements than 1.8.8; supported by most modern browsers)
+    - WebRTC for multiplayer
+    - IndexedDB for world saves
+    - Integrated GPU is generally sufficient
+    - At least 512 MB of free RAM available to the browser tab
+    - Chrome/Chromium 56+, Firefox 51+, or Edge 15+
+  </Card>
+</CardGroup>
+
+## Supported browsers
+
+| Browser | EaglercraftX 1.8.8 | Eaglercraft 1.5.2 |
+|---|---|---|
+| Chrome / Chromium 80+ | Supported | Supported |
+| Firefox 78+ | Supported | Supported |
+| Edge 80+ | Supported | Supported |
+| Safari | Limited (see warning below) | Limited |
+| Mobile browsers | Limited | Limited |
+
+<Warning>
+  **Safari and iOS have limited WebGL 2.0 support.** Safari added WebGL 2.0 in version 15 (2021), but compatibility with EaglercraftX 1.8.8's shader pipeline is inconsistent. EaglercraftX 1.8.8 may fail to initialise, render incorrectly, or crash on Safari and all iOS browsers (which use the same WebKit engine regardless of browser brand). Use Chrome or Firefox for the best experience.
+</Warning>
+
+## Hardware
+
+- **CPU** — any modern 64-bit processor is sufficient. The game runs on the browser's JavaScript engine, so single-core performance matters more than core count.
+- **GPU** — a dedicated GPU is recommended if you plan to use shaders in EaglercraftX 1.8.8. Integrated graphics can run the game but may produce low frame rates with shaders enabled.
+- **RAM** — allocate at least 1 GB of free memory to the browser tab for EaglercraftX 1.8.8. Other open tabs and extensions count toward total browser memory usage.
+
+## Mobile devices
+
+Touch controls are not officially supported in either version. The game may load on Android Chrome or Firefox, but the lack of a physical keyboard and mouse makes it difficult to play. iOS is further limited by the Safari/WebKit WebGL 2.0 restrictions described above.
+
+## Private / incognito mode
+
+<Note>
+  Running Eaglercraft in a private or incognito browser window may restrict IndexedDB access. If IndexedDB is blocked, the game cannot save singleplayer worlds, and any progress will be lost when the tab is closed. Use a standard (non-private) browser window to ensure world saves persist.
+</Note>

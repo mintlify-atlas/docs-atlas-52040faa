@@ -1,0 +1,99 @@
+---
+title: "Multiplayer"
+description: "Connect to Minecraft servers using Eaglercraft's WebRTC relay system"
+---
+
+Eaglercraft multiplayer works differently from standard Minecraft. Because browsers cannot open raw TCP sockets, Eaglercraft uses WebRTC peer-to-peer connections routed through relay servers to communicate with Minecraft-compatible backends.
+
+## How it works
+
+```
+Your browser  ──WebSocket──▶  Relay server  ──WebRTC/UDP──▶  Eaglercraft server plugin
+```
+
+1. Your browser connects to a **relay server** over a WebSocket (`wss://`).
+2. The relay negotiates a WebRTC peer-to-peer channel between your browser and the game server.
+3. Game traffic flows through that channel.
+
+Standard Minecraft Java servers cannot accept Eaglercraft connections directly. The server must have the Eaglercraft server-side plugin installed. See [Server compatibility](/multiplayer/server-compatibility) for details.
+
+## Default relay servers
+
+Eaglercraft ships with three built-in relay servers. One is chosen at random as the primary relay on each page load.
+
+| Address | Label |
+|---------|-------|
+| `wss://relay.deev.is/` | lax1dude relay #1 |
+| `wss://relay.lax1dude.net/` | lax1dude relay #2 |
+| `wss://relay.shhnowisnottheti.me/` | ayunami relay #1 |
+
+These are defined in `window.eaglercraftXOpts.relays` (1.8.8) and `window.eaglercraftOpts.relays` (1.5.2).
+
+## Joining a server
+
+<Steps>
+  <Step title="Open multiplayer">
+    From the main menu, click **Multiplayer**.
+  </Step>
+  <Step title="Add or connect to a server">
+    - Click **Add Server** to save a server address for future use.
+    - Click **Direct Connect** to join a server without saving it.
+  </Step>
+  <Step title="Enter the server address">
+    Type the server's IP address or hostname and click **Join Server**.
+  </Step>
+</Steps>
+
+<Note>
+The server address you enter is routed through a relay — it is **not** a direct TCP connection. The server operator must have the Eaglercraft plugin running and must have configured their relay address.
+</Note>
+
+## Auto-joining a server
+
+You can configure Eaglercraft to join a server automatically on load by setting the `joinServer` option in `window.eaglercraftXOpts`:
+
+```javascript
+window.eaglercraftXOpts = {
+  container: "game_frame",
+  worldsDB: "worlds",
+  joinServer: "my.server.address",
+  relays: [ /* ... */ ]
+};
+```
+
+## Network compression
+
+Eaglercraft is incompatible with Minecraft's built-in packet compression. On the server, set the following in `server.properties`:
+
+```properties
+network-compression-threshold=-1
+```
+
+Leaving compression enabled will cause connection errors or failed logins.
+
+## Adding custom relay servers
+
+You can add your own relay server from within the game:
+
+<Steps>
+  <Step title="Open network settings">
+    From the **Multiplayer** screen, click **Network Settings** (or the relay/settings button depending on version).
+  </Step>
+  <Step title="Add a relay">
+    Enter the `wss://` address of your relay server and save.
+  </Step>
+</Steps>
+
+See [Relay servers](/multiplayer/relay-servers) for more detail on how relays work and how to run your own.
+
+## LAN play
+
+<Warning>
+LAN world sharing is **not supported** in Eaglercraft. The "Open to LAN" option present in standard Minecraft does not function. Use a dedicated server for multiplayer.
+</Warning>
+
+## Related pages
+
+- [Relay servers](/multiplayer/relay-servers)
+- [Server compatibility](/multiplayer/server-compatibility)
+- [Joining servers](/multiplayer/joining-servers)

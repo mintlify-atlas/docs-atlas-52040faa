@@ -1,0 +1,66 @@
+---
+title: "What is a relay?"
+description: "How Eaglercraft relay servers enable multiplayer through WebRTC"
+---
+
+Browsers cannot open raw TCP connections to Minecraft servers. Eaglercraft solves this with **relay servers** — WebSocket intermediaries that broker a WebRTC peer connection between the game client and the Minecraft server plugin.
+
+## How it works
+
+```
+Browser (Eaglercraft client)
+        |
+        | WebSocket
+        v
+  Relay Server (WebSocket)
+        |
+        | WebRTC signaling
+        v
+  Minecraft Server (Eaglercraft plugin)
+        |
+        | Minecraft protocol (1.8.8 or 1.5.2)
+        v
+      Game world
+```
+
+1. The Eaglercraft client opens a WebSocket connection to the relay server
+2. The relay exchanges ICE candidates and session descriptions between the client and server (WebRTC signaling)
+3. Once the WebRTC data channel is established, game data flows directly between the client and the server plugin
+4. The relay is no longer involved in the data path after handshake
+
+## Default relay servers
+
+Three public relay servers are included by default:
+
+| Name | Address |
+|------|---------|
+| lax1dude relay #1 | `wss://relay.deev.is/` |
+| lax1dude relay #2 | `wss://relay.lax1dude.net/` |
+| ayunami relay #1 | `wss://relay.shhnowisnottheti.me/` |
+
+The client randomly selects one of these as the primary relay at startup to distribute load.
+
+## Relay vs. proxy
+
+A relay is **not** a game proxy. It only handles the initial WebRTC handshake. Once the connection is established, the relay is not involved — all Minecraft protocol traffic flows directly between the client and the server plugin over the WebRTC data channel.
+
+## Relay status messages
+
+| Message | Meaning |
+|---------|---------|
+| Polling... | Connecting to relay, waiting for response |
+| No Connection | Cannot reach relay server |
+| Outdated Relay! | Relay software version is too old |
+| Outdated Client! | Client version is incompatible with relay |
+| Incompatible Relay! | Protocol mismatch between client and relay |
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Running a relay" icon="server" href="/relay/running-a-relay">
+    Set up your own relay server.
+  </Card>
+  <Card title="Relay configuration" icon="sliders" href="/relay/relay-configuration">
+    Configure relays in the Eaglercraft client.
+  </Card>
+</CardGroup>

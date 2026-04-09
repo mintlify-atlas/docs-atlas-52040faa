@@ -1,0 +1,47 @@
+---
+title: "Introduction"
+description: "What Eaglercraft is and how it works"
+---
+
+Eaglercraft is a browser-based port of Minecraft that requires no downloads, no Java installation, and no plugins. You open an HTML file (or a hosted URL) in a modern browser and play immediately.
+
+## Versions
+
+Two versions are available from the launcher (`index.html`):
+
+| Version | File | Last updated |
+|---|---|---|
+| EaglercraftX 1.8.8 | `2.html` | January 21, 2024 |
+| Eaglercraft 1.5.2 | `1.html` | November 4, 2023 |
+
+**EaglercraftX 1.8.8** is the actively maintained version with shader support and the full 1.8.8 feature set. **Eaglercraft 1.5.2** is a legacy build and is no longer under development.
+
+## How it works
+
+Eaglercraft compiles Minecraft's Java bytecode to JavaScript using [TeaVM](https://teavm.org/), a Java-to-JavaScript transpiler. The output is bundled into a single self-contained HTML file — game assets are embedded as a base64-encoded data URI, so nothing is fetched from a remote server after the initial load.
+
+At runtime the game relies on three browser APIs:
+
+- **WebGL** — hardware-accelerated 3D rendering. EaglercraftX 1.8 requires WebGL 2.0; Eaglercraft 1.5.2 has lower GPU API requirements and runs on most modern browsers.
+- **IndexedDB** — persistent in-browser storage for world saves (database name: `worlds`).
+- **WebRTC** — peer-to-peer data channels used for multiplayer connections, brokered through relay servers.
+
+The `window.eaglercraftXOpts` object in `2.html` (or `window.eaglercraftOpts` in `1.html`) controls launch-time options including the DOM container, the IndexedDB database name, the assets URI, and the list of relay servers.
+
+## Key features
+
+- **No installation required** — runs entirely in the browser; no Java runtime needed.
+- **Singleplayer** — worlds are stored in IndexedDB and persist between sessions.
+- **Multiplayer** — connect to Minecraft-compatible servers via WebRTC relay infrastructure.
+- **Custom skins** — upload a skin directly from the in-game menu.
+- **Shader support** (EaglercraftX 1.8.8 only) — GLSL shaders via the WebGL 2.0 pipeline.
+
+## Upstream project
+
+The canonical source for EaglercraftX 1.8 is maintained by **lax1dude** at:
+
+```
+https://gitlab.com/lax1dude/eaglercraftx-1.8/
+```
+
+The `2.html` build in this repository was compiled from that source. If you need a newer build, check the GitLab project or the download channels of servers that run EaglercraftX.

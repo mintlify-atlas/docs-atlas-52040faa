@@ -1,0 +1,109 @@
+---
+title: "EaglercraftX 1.8"
+description: "The latest version of Eaglercraft, based on Minecraft 1.8.8"
+---
+
+## Overview
+
+EaglercraftX 1.8 is the latest version of Eaglercraft, porting Minecraft 1.8.8 to run entirely in the browser via WebGL 2.0. The Java source is compiled to JavaScript using [TeaVM](https://teavm.org/) and bundled into a self-contained HTML file. The current offline client file is dated **01/21/2024**.
+
+<Warning>
+  There is no official Eaglercraft download link. Check the websites and discords of your favorite Eagler servers for updated client files. Be aware that some server owners do not update their client regularly.
+</Warning>
+
+## Key features
+
+- **Minecraft 1.8.8 base** — full 1.8.8 gameplay, including sprint, updated combat, and all 1.8 content
+- **WebGL 2.0** — full GPU-accelerated rendering via the WebGL 2.0 API
+- **Deferred shading** — optional GLSL shader pipeline for enhanced lighting and shadows
+- **IndexedDB world storage** — worlds persist in the browser's IndexedDB under a configurable database name
+- **Relay-based multiplayer** — connects to Eaglercraft relay servers over WebSocket
+- **Load-balanced relays** — `relayId` is randomized at startup to distribute connections across relay servers
+
+## Launch configuration
+
+EaglercraftX 1.8 is configured via the `window.eaglercraftXOpts` object, which must be set before the client script initializes.
+
+```javascript launch config
+"use strict";
+const relayId = Math.floor(Math.random() * 3);
+
+window.eaglercraftXOpts = {
+    container: "game_frame",
+    worldsDB: "worlds",
+    relays: [
+        { addr: "wss://relay.deev.is/", comment: "lax1dude relay #1", primary: relayId == 0 },
+        { addr: "wss://relay.lax1dude.net/", comment: "lax1dude relay #2", primary: relayId == 1 },
+        { addr: "wss://relay.shhnowisnottheti.me/", comment: "ayunami relay #1", primary: relayId == 2 }
+    ]
+};
+```
+
+### Configuration properties
+
+<ParamField path="container" type="string" required>
+  The `id` of the DOM element that the game iframe will be injected into. Typically `"game_frame"`.
+</ParamField>
+
+<ParamField path="worldsDB" type="string" default="worlds">
+  Name of the IndexedDB database used to store singleplayer worlds in the browser. Changing this value will make existing worlds inaccessible until the name is restored.
+</ParamField>
+
+<ParamField path="relays" type="object[]">
+  Array of relay server objects. The client connects to the relay whose `primary` value is `true`. Randomizing which relay is primary across page loads distributes connection load.
+
+  <Expandable title="Relay object properties">
+    <ResponseField name="addr" type="string" required>
+      WebSocket URL of the relay server (e.g. `"wss://relay.deev.is/"`).
+    </ResponseField>
+    <ResponseField name="comment" type="string">
+      Human-readable label for the relay, shown in debug output.
+    </ResponseField>
+    <ResponseField name="primary" type="boolean">
+      Whether this relay is the active connection target. Exactly one relay should have `primary: true` at a time.
+    </ResponseField>
+  </Expandable>
+</ParamField>
+
+<ParamField path="assetsURI" type="string | string[]">
+  URI or array of URIs pointing to the EPK assets bundle. When multiple URIs are provided, the client tries them in order. Can be a remote URL, a `data:` URI, or a relative path.
+</ParamField>
+
+<ParamField path="joinServer" type="string">
+  Server address (host:port) to automatically connect to on startup, bypassing the main menu. Useful for embedding the client on a server's own website.
+</ParamField>
+
+<ParamField path="demoMode" type="boolean">
+  Enables demo mode, limiting gameplay the same way the official Minecraft demo does. Defaults to `false`.
+</ParamField>
+
+<ParamField path="checkShaderGLErrors" type="boolean">
+  Enables verbose GL error checking after each shader operation. Useful for debugging custom shader configurations. Has a performance cost and should be disabled in production. Defaults to `false`.
+</ParamField>
+
+<ParamField path="servers" type="object[]">
+  Predefined server list entries shown in the multiplayer screen.
+
+  <Expandable title="Server object properties">
+    <ResponseField name="ip" type="string" required>
+      Server address in `host:port` format.
+    </ResponseField>
+    <ResponseField name="name" type="string" required>
+      Display name shown in the server list.
+    </ResponseField>
+    <ResponseField name="hideAddress" type="boolean">
+      If `true`, the server's IP address is hidden from the player in the UI.
+    </ResponseField>
+    <ResponseField name="acceptTextures" type="boolean">
+      If `true`, automatically accepts server resource pack prompts without asking the player.
+    </ResponseField>
+  </Expandable>
+</ParamField>
+
+## Compiling from source
+
+The EaglercraftX 1.8 source is available at [gitlab.com/lax1dude/eaglercraftx-1.8](https://gitlab.com/lax1dude/eaglercraftx-1.8/). Building from source is recommended if you need the latest patches or want to customize the client.
+
+<Tip>
+  Since there is no official download link, compiling from source is the most reliable way to get an up-to-date client.
+</Tip>

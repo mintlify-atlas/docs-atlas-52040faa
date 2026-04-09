@@ -1,0 +1,132 @@
+---
+title: "Relay servers"
+description: "How Eaglercraft uses WebRTC relays to enable multiplayer"
+---
+
+Eaglercraft cannot open raw TCP sockets because browsers do not expose that API. Instead, multiplayer traffic flows through a **relay server**: a WebSocket intermediary that brokers a WebRTC peer connection between your browser and the Eaglercraft server plugin. Once the WebRTC data channel is established, game packets flow over that channel — the relay is not a persistent proxy.
+
+```
+Browser  ──WebSocket──▶  Relay  ──(WebRTC negotiation)──▶  Server plugin
+                                ↑
+                     steps aside after handshake
+```
+
+## Why a relay is required
+
+Browsers expose WebRTC but have no raw TCP socket API. A relay is required to:
+
+1. Accept the browser's WebSocket connection.
+2. Negotiate ICE candidates and exchange session descriptions (SDP) with the server.
+3. Hand off the WebRTC data channel so the browser and server can communicate directly.
+
+The relay handles packets defined in the Eaglercraft relay protocol: `IPacket00Handshake`, `IPacket01ICEServers`, `IPacket03ICECandidate`, and `IPacket04Description`.
+
+## Default relay servers
+
+EaglercraftX 1.8.8 ships with three built-in relay servers. At page load, `relayId` is set to a random integer (0, 1, or 2) and the matching relay becomes the primary. This distributes load across the three relays.
+
+<CardGroup cols={3}>
+  <Card title="lax1dude relay #1" icon="server">
+    `wss://relay.deev.is/`
+
+    Primary when `relayId == 0`
+  </Card>
+  <Card title="lax1dude relay #2" icon="server">
+    `wss://relay.lax1dude.net/`
+
+    Primary when `relayId == 1`
+  </Card>
+  <Card title="ayunami relay #1" icon="server">
+    `wss://relay.shhnowisnottheti.me/`
+
+    Primary when `relayId == 2`
+  </Card>
+</CardGroup>
+
+These values are set in `window.eaglercraftXOpts.relays` in `2.html`:
+
+```javascript 2.html
+const relayId = Math.floor(Math.random() * 3);
+
+window.eaglercraftXOpts = {
+  container: "game_frame",
+  worldsDB: "worlds",
+  relays: [
+    { addr: "wss://relay.deev.is/",              comment: "lax1dude relay #1", primary: relayId == 0 },
+    { addr: "wss://relay.lax1dude.net/",         comment: "lax1dude relay #2", primary: relayId == 1 },
+    { addr: "wss://relay.shhnowisnottheti.me/",  comment: "ayunami relay #1",  primary: relayId == 2 }
+  ]
+};
+```
+
+## Relay status messages
+
+The relay indicator in the game UI can show several states:
+
+| Status | Meaning |
+|--------|---------|
+| `connecting` | WebSocket connection is being opened |
+| `connected` | Relay is ready; `OPEN` state |
+| `Polling...` | Relay is waiting for a matching server |
+| `No Connection` | Could not reach the relay |
+| `Outdated Relay!` | Relay is running an older protocol version |
+| `Outdated Client!` | This client is too old for the relay |
+| `Incompatible Relay!` | Protocol mismatch; relay cannot be used |
+
+<Tip>
+If you see **Outdated Relay!** or **Incompatible Relay!**, add a working relay or switch the primary to a different one in **Multiplayer → Network Settings**.
+</Tip>
+
+## Adding a custom relay
+
+You can add relay URLs from inside the game:
+
+<Steps>
+  <Step title="Open Multiplayer">
+    From the main menu, click **Multiplayer**.
+  </Step>
+  <Step title="Open Network Settings">
+    Click **Network Settings** (the button label varies slightly by build).
+  </Step>
+  <Step title="Add a relay">
+    Enter the `wss://` address of your relay in the **Address** field, give it a name, and save.
+  </Step>
+  <Step title="Set it as primary">
+    Select the relay and click **Set Primary** (or the equivalent button) to route new connections through it.
+  </Step>
+</Steps>
+
+## Configuring relays in the page source
+
+The `relays` array in `window.eaglercraftXOpts` accepts objects with three fields:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `addr` | string | WebSocket URL of the relay (`wss://…`) |
+| `comment` | string | Human-readable name shown in the relay list |
+| `primary` | boolean | Whether this relay is the initial primary |
+
+Exactly one relay should have `primary: true` at startup.
+
+```javascript
+window.eaglercraftXOpts = {
+  relays: [
+    { addr: "wss://your-relay.example.com/", comment: "My relay", primary: true }
+  ]
+};
+```
+
+<Note>
+For `window.eaglercraftOpts` (1.5.2), the field name for the label is `name` instead of `comment`.
+</Note>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Running a relay" icon="terminal" href="/relay/running-a-relay">
+    Set up your own relay server for self-hosted deployments.
+  </Card>
+  <Card title="Relay configuration" icon="sliders" href="/relay/relay-configuration">
+    Full reference for relay server configuration options.
+  </Card>
+</CardGroup>

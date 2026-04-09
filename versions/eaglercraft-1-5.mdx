@@ -1,0 +1,89 @@
+---
+title: "Eaglercraft 1.5.2"
+description: "The legacy version of Eaglercraft, based on Minecraft 1.5.2"
+---
+
+## Overview
+
+Eaglercraft 1.5.2 is the original legacy version of Eaglercraft, porting Minecraft 1.5.2 to run in the browser. The offline client file is dated **11/04/2023**.
+
+<Warning>
+  Eaglercraft 1.5.2 is no longer under development. No further updates or bug fixes will be released for this version. Use [EaglercraftX 1.8](/versions/eaglercraftx-1-8) for an actively maintained client.
+</Warning>
+
+## Key features
+
+- **Minecraft 1.5.2 base** — full 1.5.2 gameplay, including the Redstone Update content
+- **Browser-based multiplayer** — connects to relay servers over WebSocket using the same relay infrastructure as 1.8
+- **Load-balanced relays** — `relayId` is randomized at startup across the same three relay servers used by 1.8
+
+## Differences from EaglercraftX 1.8
+
+| Feature | Eaglercraft 1.5.2 | EaglercraftX 1.8 |
+| --- | --- | --- |
+| Minecraft base version | 1.5.2 | 1.8.8 |
+| Shader / deferred rendering support | No | Yes (GLSL, WebGL 2.0) |
+| Configuration API | `window.eaglercraftOpts` | `window.eaglercraftXOpts` |
+| World storage | Flat folder (`worldsFolder`) | IndexedDB (`worldsDB`) |
+| Relay object label key | `name` | `comment` |
+| Development status | No longer maintained | Actively maintained |
+
+## Launch configuration
+
+Eaglercraft 1.5.2 uses `window.eaglercraftOpts` (not `eaglercraftXOpts`). The object is assigned after the page loads via a `window.addEventListener("load", ...)` callback.
+
+```javascript launch config
+window.addEventListener("load", function() {
+    const relayId = Math.floor(Math.random() * 3);
+    window.eaglercraftOpts = {
+        container: "game_frame",
+        assetsURI: getAssetsURI(),
+        serverWorkerURI: createWorkerURI("sp_worker"),
+        worldsFolder: "OFFLINE",
+        relays: [
+            { addr: "wss://relay.deev.is/", name: "lax1dude relay #1", primary: relayId == 0 },
+            { addr: "wss://relay.lax1dude.net/", name: "lax1dude relay #2", primary: relayId == 1 },
+            { addr: "wss://relay.shhnowisnottheti.me/", name: "ayunami relay #1", primary: relayId == 2 }
+        ]
+    };
+    main();
+});
+```
+
+<Note>
+  The relay object in 1.5.2 uses the key `name` for the relay label, whereas EaglercraftX 1.8 uses `comment`. These two config formats are not interchangeable.
+</Note>
+
+### Configuration properties
+
+<ParamField path="container" type="string" required>
+  The `id` of the DOM element the game will be rendered into. Typically `"game_frame"`.
+</ParamField>
+
+<ParamField path="assetsURI" type="string | string[]">
+  URI or array of URIs pointing to the EPK assets bundle. In the reference client this is populated by a `getAssetsURI()` helper that returns a base64-encoded `data:` URI of the bundled assets.
+</ParamField>
+
+<ParamField path="worldsFolder" type="string" default="OFFLINE">
+  Folder name used for local world storage. Set to `"OFFLINE"` in the reference client, which keeps world data stored offline in the browser.
+</ParamField>
+
+<ParamField path="serverWorkerURI" type="string">
+  URI of the singleplayer worker script. In the reference client this is populated by `createWorkerURI("sp_worker")`, which generates a blob URL from an inline script. This is handled internally in the bundled HTML and does not normally need to be changed.
+</ParamField>
+
+<ParamField path="relays" type="object[]">
+  Array of relay server objects. The relay whose `primary` value is `true` is used for multiplayer connections.
+
+  <Expandable title="Relay object properties">
+    <ResponseField name="addr" type="string" required>
+      WebSocket URL of the relay server (e.g. `"wss://relay.deev.is/"`).
+    </ResponseField>
+    <ResponseField name="name" type="string">
+      Human-readable label for the relay. Note: this key is `name` in 1.5.2, versus `comment` in EaglercraftX 1.8.
+    </ResponseField>
+    <ResponseField name="primary" type="boolean">
+      Whether this relay is the active connection target. Exactly one relay should have `primary: true` at a time.
+    </ResponseField>
+  </Expandable>
+</ParamField>

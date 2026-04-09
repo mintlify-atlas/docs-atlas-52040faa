@@ -1,0 +1,90 @@
+---
+title: "Static hosting"
+description: "Deploy Eaglercraft on GitHub Pages, Cloudflare Pages, Netlify, or any web server"
+---
+
+Because Eaglercraft is pure static HTML, it can be hosted anywhere that serves files over HTTP/HTTPS. Below are guides for the most common options.
+
+## GitHub Pages
+
+<Steps>
+  <Step title="Push files to a GitHub repository">
+    Make sure `index.html`, `1.html`, and `2.html` are in the root of your repository (or a `docs/` subdirectory if you prefer).
+  </Step>
+  <Step title="Enable GitHub Pages">
+    Go to your repository **Settings → Pages**. Under **Source**, select the branch and folder containing your files. Click **Save**.
+  </Step>
+  <Step title="Access your site">
+    GitHub Pages will publish your site at `https://<username>.github.io/<repo>/`. Share this URL with players.
+  </Step>
+</Steps>
+
+<Note>GitHub Pages enforces HTTPS automatically, which is required for pointer lock (mouse capture) and WebRTC multiplayer to work correctly.</Note>
+
+## Cloudflare Pages
+
+<Steps>
+  <Step title="Connect your repository">
+    Log in to Cloudflare and go to **Workers & Pages → Create application → Pages → Connect to Git**. Select your repository.
+  </Step>
+  <Step title="Configure the build">
+    Set the **Build command** to empty (no build needed) and the **Build output directory** to `/` (or wherever your HTML files are).
+  </Step>
+  <Step title="Deploy">
+    Click **Save and Deploy**. Cloudflare Pages will publish your site at a `*.pages.dev` URL. You can attach a custom domain from the Pages dashboard.
+  </Step>
+</Steps>
+
+## Netlify
+
+<Steps>
+  <Step title="Drag and drop deploy">
+    Go to [app.netlify.com](https://app.netlify.com), scroll to the **Sites** section, and drag your folder containing the HTML files onto the drop zone. Netlify will deploy instantly.
+  </Step>
+  <Step title="Or connect a Git repository">
+    Use **Add new site → Import an existing project** to connect a GitHub/GitLab repository for automatic deployments on push.
+  </Step>
+</Steps>
+
+## Nginx
+
+```nginx nginx.conf
+server {
+    listen 443 ssl;
+    server_name eaglercraft.example.com;
+
+    root /var/www/eaglercraft;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+```
+
+Place `index.html`, `1.html`, and `2.html` in `/var/www/eaglercraft/`.
+
+## Apache
+
+```apache .htaccess
+Options -Indexes
+DirectoryIndex index.html
+```
+
+Place the files in your web root and ensure `mod_rewrite` or the default static file handler is active.
+
+## Local development server
+
+To test locally without browser security restrictions:
+
+```bash
+# Python 3
+python3 -m http.server 8080
+
+# Node.js (npx)
+npx serve .
+```
+
+Then open `http://localhost:8080` in your browser.
+
+<Warning>Opening HTML files directly with `file://` URLs can cause WebRTC and pointer lock to fail due to browser security policies. Always use a local server for testing.</Warning>

@@ -1,0 +1,106 @@
+---
+title: "Joining servers"
+description: "How to find and connect to Eaglercraft-compatible Minecraft servers"
+---
+
+<Warning>
+Eaglercraft clients **cannot connect to vanilla Minecraft servers**. The server must have the Eaglercraft server-side plugin installed. Attempting to connect to a plain Minecraft server will fail at the relay level.
+</Warning>
+
+## Requirements
+
+- A relay server that can reach the game server's relay endpoint (the three defaults work for most public servers).
+- A game server running the Eaglercraft server plugin on Minecraft 1.8.8 (or 1.5.2 for that version).
+
+## Joining from the Multiplayer menu
+
+<Steps>
+  <Step title="Open Multiplayer">
+    From the main menu, click **Multiplayer**.
+  </Step>
+  <Step title="Choose how to connect">
+    - **Add Server** — saves the server to your list so you can rejoin without re-entering the address.
+    - **Direct Connect** — connects immediately without saving.
+  </Step>
+  <Step title="Enter the server address">
+    Type the server's IP and port, for example `play.example.com:25565`. Click **Join Server**.
+  </Step>
+</Steps>
+
+<Note>
+The connection goes through the active relay server, not directly to the Minecraft server's TCP port. The address you enter is resolved by the server plugin on the other side of the relay.
+</Note>
+
+## Server list features
+
+The Multiplayer screen shows saved servers with:
+
+- **Server icon** — servers can supply a custom icon that appears next to the name.
+- **MOTD** — the server's message of the day is queried and displayed below the server name.
+
+Both icons and MOTD queries are supported via the relay protocol (MOTDQuery).
+
+## Auto-connecting on load
+
+Set `joinServer` in `window.eaglercraftXOpts` to connect to a server as soon as the page loads. This is useful when embedding Eaglercraft on a server's own website.
+
+```javascript
+window.eaglercraftXOpts = {
+  container: "game_frame",
+  worldsDB: "worlds",
+  joinServer: "play.example.com:25565",
+  relays: [ /* ... */ ]
+};
+```
+
+When `joinServer` is set, the game skips the main menu and attempts to join that address immediately.
+
+## Embedding a predefined server list
+
+The `servers` array pre-populates the Multiplayer screen with servers the player can click without typing an address. This is useful for server hosts that embed Eaglercraft on their own site.
+
+```javascript
+window.eaglercraftXOpts = {
+  container: "game_frame",
+  worldsDB: "worlds",
+  relays: [ /* ... */ ],
+  servers: [
+    {
+      ip: "play.example.com",
+      name: "My Server",
+      hideAddress: false,
+      acceptTextures: true
+    }
+  ]
+};
+```
+
+### Server object fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `ip` | string | Server address and optional port |
+| `name` | string | Display name shown in the server list |
+| `hideAddress` | boolean | If `true`, the IP is not shown to the player |
+| `acceptTextures` | boolean | If `true`, server resource packs are accepted automatically |
+
+<Tip>
+Set `hideAddress: true` if you want players to connect through your site without exposing the backend address.
+</Tip>
+
+## Relay routing
+
+The relay you are connected to must be able to reach the server's relay endpoint. If you add a custom relay for a private server, make sure that relay is set as primary before connecting.
+
+See [Relay servers](/multiplayer/relay-servers) for how to add and configure relays.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Relay servers" icon="signal" href="/multiplayer/relay-servers">
+    Understand how relays work and how to configure them.
+  </Card>
+  <Card title="Server compatibility" icon="plug" href="/multiplayer/server-compatibility">
+    What server operators need to do to accept Eaglercraft clients.
+  </Card>
+</CardGroup>

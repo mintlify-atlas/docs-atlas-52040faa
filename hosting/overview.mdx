@@ -1,0 +1,43 @@
+---
+title: "Hosting overview"
+description: "How to host your own copy of Eaglercraft on a web server"
+---
+
+Eaglercraft is distributed as self-contained HTML files. Hosting it is as simple as serving static files — no server-side runtime, database, or build step is required.
+
+## What you're hosting
+
+The repository contains three files:
+
+| File | Purpose |
+|------|---------|
+| `index.html` | Launcher page — presents two version buttons |
+| `2.html` | EaglercraftX 1.8.8 — the full game client |
+| `1.html` | Eaglercraft 1.5.2 — the legacy game client |
+
+All game assets (textures, sounds, code) are embedded inside `2.html` and `1.html` as base64-encoded data. No additional asset files need to be hosted alongside them.
+
+## Hosting options
+
+<CardGroup cols={2}>
+  <Card title="Static file hosting" icon="globe" href="/hosting/static-hosting">
+    Host on GitHub Pages, Cloudflare Pages, Netlify, or any web server.
+  </Card>
+  <Card title="Configuration" icon="sliders" href="/hosting/configuration">
+    Customize the launch config: default relay, server list, auto-join, and more.
+  </Card>
+</CardGroup>
+
+## Requirements
+
+- Any web server capable of serving static HTML files
+- HTTPS is strongly recommended (required for pointer lock and WebRTC in most browsers)
+- No server-side processing needed — the game runs entirely in the visitor's browser
+
+<Note>
+Serving the files over `file://` (opening directly from disk) works in some browsers but may cause WebRTC and pointer lock to fail due to browser security restrictions. Use a local web server or hosted URL instead.
+</Note>
+
+## Multiplayer hosting vs. game hosting
+
+Hosting the HTML files only makes the **game client** available. For players to connect to multiplayer servers, a relay server and a Minecraft server running the Eaglercraft plugin are also required. See [Relay Servers](/relay/what-is-a-relay) for details.

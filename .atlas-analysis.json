@@ -1,0 +1,99 @@
+{
+  "projectType": "saas",
+  "projectName": "Eaglercraft",
+  "projectDescription": "A browser-based port of Minecraft that runs entirely in HTML with WebGL, supporting both singleplayer and multiplayer via WebRTC relay servers.",
+  "theme": "almond",
+  "primaryColor": "#4a7c3f",
+  "lightColor": "#6aad5a",
+  "darkColor": "#2d4f26",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "system-requirements"
+            ]
+          },
+          {
+            "group": "Playing the Game",
+            "pages": [
+              "playing/singleplayer",
+              "playing/multiplayer",
+              "playing/controls",
+              "playing/settings"
+            ]
+          },
+          {
+            "group": "Versions",
+            "pages": [
+              "versions/eaglercraftx-1-8",
+              "versions/eaglercraft-1-5"
+            ]
+          },
+          {
+            "group": "Multiplayer & Servers",
+            "pages": [
+              "multiplayer/relay-servers",
+              "multiplayer/joining-servers",
+              "multiplayer/server-compatibility"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "troubleshooting/common-issues",
+              "troubleshooting/browser-compatibility",
+              "troubleshooting/performance"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Self-Hosting",
+        "groups": [
+          {
+            "group": "Hosting",
+            "pages": [
+              "hosting/overview",
+              "hosting/static-hosting",
+              "hosting/configuration"
+            ]
+          },
+          {
+            "group": "Relay Servers",
+            "pages": [
+              "relay/what-is-a-relay",
+              "relay/running-a-relay",
+              "relay/relay-configuration"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Runs Minecraft 1.8.8 (EaglercraftX) entirely in the browser via WebGL",
+    "Runs Minecraft 1.5.2 in the browser as a legacy version",
+    "Multiplayer support via WebRTC peer-to-peer relay servers",
+    "Singleplayer worlds stored locally in the browser (IndexedDB)",
+    "No downloads, plugins, or Java installation required",
+    "Custom skin system",
+    "Full deferred shading / shader support (EaglercraftX 1.8)",
+    "Server list with server icons and MOTD support"
+  ],
+  "publicApiSurface": [
+    "window.eaglercraftXOpts - launch configuration object for EaglercraftX 1.8",
+    "window.eaglercraftOpts - launch configuration object for Eaglercraft 1.5.2",
+    "eaglercraftXOpts.container - DOM element ID for the game frame",
+    "eaglercraftXOpts.worldsDB - IndexedDB database name for world storage",
+    "eaglercraftXOpts.relays[] - array of WebSocket relay server addresses",
+    "eaglercraftXOpts.servers[] - predefined server list entries",
+    "eaglercraftXOpts.assetsURI - URI(s) to the game assets EPK bundle",
+    "eaglercraftXOpts.joinServer - auto-join server address on launch"
+  ]
+}

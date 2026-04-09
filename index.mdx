@@ -1,97 +1,65 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Eaglercraft"
+description: "Play Minecraft in your browser — no downloads, no Java, no plugins required."
 ---
 
-## Setting up
+Eaglercraft is a browser-based port of Minecraft that runs entirely in HTML using WebGL. Open a single HTML file, and you're playing — in singleplayer or multiplayer — instantly, on any modern browser.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Open Eaglercraft and start playing in under a minute.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="System Requirements" icon="display" href="/system-requirements">
+    Check browser and hardware compatibility before you play.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Multiplayer" icon="users" href="/playing/multiplayer">
+    Connect to servers and play with others using WebRTC relays.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Self-Hosting" icon="server" href="/hosting/overview">
+    Host your own copy of Eaglercraft on any static file server.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What is Eaglercraft?
 
-Everything you need to create world-class documentation.
+Eaglercraft lets you play Minecraft directly in a web browser. The game client — including all assets — is bundled into a single HTML file. No installation is required. It supports:
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+- **EaglercraftX 1.8** — the latest version, based on Minecraft 1.8.8, with WebGL deferred shading and shader support
+- **Eaglercraft 1.5.2** — the legacy version, based on Minecraft 1.5.2
 
-## Need inspiration?
+Both versions support singleplayer worlds (stored locally in your browser) and multiplayer via WebRTC relay servers.
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+## Get started
+
+<Steps>
+  <Step title="Open the launcher">
+    Open `index.html` in your browser. You'll see two version buttons: **1.8.8 (Latest)** and **1.5.2**.
+  </Step>
+  <Step title="Choose a version">
+    Click **1.8.8 (Latest)** for EaglercraftX, or **1.5.2** for the legacy version. The game will load — this may take a moment the first time.
+  </Step>
+  <Step title="Play singleplayer or join a server">
+    From the main menu, select **Singleplayer** to create or load a world, or **Multiplayer** to connect to a server using a relay address.
+  </Step>
+</Steps>
+
+<Note>
+  The game client is large (several MB of embedded assets). On first load, allow a few seconds for the page to initialize before the game appears.
+</Note>
+
+## Explore the docs
+
+<CardGroup cols={2}>
+  <Card title="Singleplayer" icon="cube" href="/playing/singleplayer">
+    Create and manage worlds stored in your browser.
+  </Card>
+  <Card title="Controls" icon="gamepad" href="/playing/controls">
+    Learn the keyboard and mouse controls for both versions.
+  </Card>
+  <Card title="Relay Servers" icon="network-wired" href="/multiplayer/relay-servers">
+    Understand how WebRTC relays enable multiplayer without a traditional server.
+  </Card>
+  <Card title="Troubleshooting" icon="wrench" href="/troubleshooting/common-issues">
+    Diagnose and fix common problems.
+  </Card>
+</CardGroup>
